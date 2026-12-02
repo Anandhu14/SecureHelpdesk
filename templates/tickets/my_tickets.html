@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    {% load static %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+    <title>My Support Tickets</title>
+</head>
+<body>
+
+    <h1>My Support Tickets</h1>
+
+    {% for ticket in tickets %}
+        <div>
+            <h3>{{ ticket.title }}</h3>
+
+            <p>Description: {{ ticket.description }}</p>
+            <p>Priority: {{ ticket.get_priority_display }}</p>
+            <p>Status: {{ ticket.get_status_display }}</p>
+            <p>Created: {{ ticket.created_at }}</p>
+        </div>
+        <hr>
+
+    {% empty %}
+        <p>You have not created any tickets yet.</p>
+    {% endfor %}
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+</body>
+</html>

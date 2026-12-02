@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Helpdesk Dashboard</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <h1>Welcome to Secure Helpdesk</h1>
+
+    <p>You are successfully logged in.</p>
+
+    <p>
+    <a href="{% url 'create_ticket' %}">Create Support Ticket</a>
+</p>
+<p>
+    <a href="{% url 'my_tickets' %}">My Support Tickets</a>
+</p>
+{% if request.user.is_staff %}
+    <p>
+        <a href="{% url 'staff_dashboard' %}">Staff Dashboard</a>
+    </p>
+{% endif %}
+
+    <form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+    <title>Secure Helpdesk Login</title>
+</head>
+<body>
+
+    <h1>Secure Helpdesk</h1>
+    <h2>Customer Login</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+
+    <p>New customer?
+        <a href="{% url 'register' %}">Create an account</a>
+    </p>
+
+</body>
+</html>
