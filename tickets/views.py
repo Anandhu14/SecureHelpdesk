@@ -65,6 +65,12 @@ def staff_dashboard(request):
         ticket = Ticket.objects.filter(id=ticket_id).first()
 
         if ticket:
+
+            if request.POST.get('action') == 'delete':
+                ticket.delete()
+                messages.success(request, 'Ticket deleted successfully.')
+                return redirect('staff_dashboard')
+
             form = TicketUpdateForm(request.POST, instance=ticket)
 
             if form.is_valid():

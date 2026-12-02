@@ -1,116 +1,199 @@
-\# Secure Helpdesk Ticket Management System
+# Secure Helpdesk Ticket Management System
+
+## Project Overview
+
+The Secure Helpdesk Ticket Management System is a web-based application developed using Python and Django.
+
+It allows customers to submit support tickets and enables support staff to manage, assign, update and track those tickets.
+
+The system includes user authentication, ticket management and staff access controls.
+
+## Technologies Used
+
+- Python
+- Django
+- HTML
+- CSS
+- JavaScript
+- SQLite
+- Git and GitHub
+
+## Implemented Features
+
+### User Authentication
+- User registration
+- User login and logout
+- Django authentication system
+- Staff and customer accounts
+
+### Customer Features
+- Create support tickets
+- View personal support tickets
+- Check ticket priority and status
+
+### Staff Features
+- Access the staff dashboard
+- View all support tickets
+- Assign tickets to users
+- Update ticket status
+- Delete support tickets with confirmation
+
+### Ticket Management (CRUD)
+
+| Operation | Implementation |
+|---|---|
+| Create | Customers can create support tickets |
+| Read | Customers view their own tickets; staff view all tickets |
+| Update | Staff can change ticket assignments and statuses |
+| Delete | Staff can delete tickets |
+
+### Ticket Information
+
+Each support ticket contains:
+
+- Ticket ID
+- Title
+- Description
+- Created By
+- Assigned To
+- Priority (Low, Medium, High)
+- Status (Open, In Progress, Resolved, Closed)
+- Created Date
+- Updated Date
+
+## Security Features
+
+- Django authentication and password hashing
+- Login protection for authenticated pages
+- Staff-only access to the staff dashboard
+- Server-side form validation
+- CSRF tokens in ticket update and delete forms
+- Environment variables for storing the Django secret key
+- Sensitive local files excluded from Git using `.gitignore`
+
+## Project Structure
+
+```text
+SecureHelpdesk/
+│
+├── helpdesk/
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+│
+├── tickets/
+│   ├── migrations/
+│   ├── admin.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── urls.py
+│   └── views.py
+│
+├── templates/
+│   └── tickets/
+│       ├── login.html
+│       ├── register.html
+│       ├── dashboard.html
+│       ├── create_ticket.html
+│       ├── my_tickets.html
+│       └── staff_dashboard.html
+│
+├── static/
+│   └── style.css
+│
+├── .gitignore
+├── manage.py
+├── requirements.txt
+└── README.md
+```
 
+## Installation and Setup
 
+### 1. Clone the repository
 
-\## Project Overview
+```bash
+git clone https://github.com/Anandhu14/SecureHelpdesk.git
+```
 
+### 2. Open the project directory
 
+```bash
+cd SecureHelpdesk
+```
 
-This project is a web-based Secure Helpdesk Ticket Management System developed using Django.
+### 3. Create a virtual environment
 
+```bash
+python -m venv .venv
+```
 
+Activate it on Windows:
 
-The system is intended to help users submit support tickets and allow support staff to manage and track them securely.
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
+### 4. Install dependencies
 
+```bash
+pip install -r requirements.txt
+```
 
-\## Technologies
+### 5. Configure environment variables
 
+Create a `.env` file in the project root.
 
+Generate a Django secret key using:
 
-\- Python
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
 
-\- Django
+Add the generated key to `.env`:
 
-\- HTML
+```text
+DJANGO_SECRET_KEY=your-generated-secret-key
+```
 
-\- CSS
+Do not upload the `.env` file to GitHub.
 
-\- JavaScript
+### 6. Apply database migrations
 
-\- SQLite (initial development database)
+```bash
+python manage.py migrate
+```
 
+### 7. Create an administrator account
 
+```bash
+python manage.py createsuperuser
+```
 
-\## Planned Features
+### 8. Start the development server
 
+```bash
+python manage.py runserver
+```
 
+Open the application:
 
-\- User authentication
+- Main application: http://127.0.0.1:8000/
+- Registration: http://127.0.0.1:8000/register/
+- Login: http://127.0.0.1:8000/login/
+- Django Admin: http://127.0.0.1:8000/admin/
 
-\- Role-based access control
+## Database
 
-\- Secure ticket creation
+SQLite is currently used as the development database.
 
-\- Ticket assignment
+Database migrations are included in the repository. Running `python manage.py migrate` creates the required database tables.
 
-\- Ticket status management
+## Current Project Status
 
-\- Input validation and security controls
+The core helpdesk application has been implemented, including user authentication and Create, Read, Update and Delete (CRUD) operations for support tickets.
 
+The application is under continued development and testing.
 
+## GitHub Repository
 
-\## Project Structure
-
-
-
-\- `helpdesk/` - Main Django project configuration
-
-\- `tickets/` - Ticket management application
-
-\- `manage.py` - Django management utility
-
-\- `requirements.txt` - Python dependencies
-
-
-
-\## Current Project Status
-
-
-
-Initial development. Features will be implemented and tested progressively.
-
-
-
-\## Installation
-
-
-
-1\. Clone this repository.
-
-2\. Create and activate a Python virtual environment.
-
-3\. Install dependencies:
-
-
-
-&#x20;  `pip install -r requirements.txt`
-
-
-
-4\. Create a `.env` file in the project root and configure `DJANGO\_SECRET\_KEY`.
-
-5\. Run database migrations:
-
-
-
-&#x20;  `python manage.py migrate`
-
-
-
-6\. Start the development server:
-
-
-
-&#x20;  `python manage.py runserver`
-
-
-
-\## Security
-
-
-
-Environment variables and local database files are excluded from version control.
-
-
-
+https://github.com/Anandhu14/SecureHelpdesk
