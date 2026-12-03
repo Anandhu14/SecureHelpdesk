@@ -37,6 +37,7 @@ The system includes user authentication, ticket management and staff access cont
 - Assign tickets to users
 - Update ticket status
 - Delete support tickets with confirmation
+- Staff can assign tickets only to authorised staff members.
 
 ### Ticket Management (CRUD)
 
