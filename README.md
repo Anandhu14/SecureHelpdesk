@@ -69,6 +69,8 @@ Each support ticket contains:
 - Staff-only access to the staff dashboard
 - Server-side form validation
 - CSRF tokens in ticket update and delete forms
+- SQL injection protection through Django ORM
+- XSS protection through Django template auto-escaping
 - Environment variables for storing the Django secret key
 - Sensitive local files excluded from Git using `.gitignore`
 
