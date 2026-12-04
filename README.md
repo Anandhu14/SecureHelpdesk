@@ -74,6 +74,18 @@ Each support ticket contains:
 - Environment variables for storing the Django secret key
 - Sensitive local files excluded from Git using `.gitignore`
 
+## Security Testing
+
+- Staff access control: A customer attempting to access the staff dashboard was blocked, showing that the restriction worked for this case.
+
+- CSRF protection: A POST request sent without a CSRF token was rejected with 403 Forbidden.
+
+- SQL injection: A code review of the views confirmed that Django's ORM is used. No SQL injection attack test was carried out.
+
+- Cross-site scripting (XSS): A ticket title containing script-like content was displayed by Django as escaped text.
+
+- Static analysis (Bandit SAST): Bandit identified no issues in the 308 lines of code scanned.
+
 ## Project Structure
 
 ```text
@@ -107,6 +119,7 @@ SecureHelpdesk/
 ├── .gitignore
 ├── manage.py
 ├── requirements.txt
+├── bandit-report.txt
 └── README.md
 ```
 
