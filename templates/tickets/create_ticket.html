@@ -10,7 +10,6 @@
 <body>
 
     <h1>Create a Support Ticket</h1>
-
     <form method="POST">
         {% csrf_token %}
 
@@ -18,10 +17,8 @@
 
         <button type="submit">Submit Ticket</button>
     </form>
-
     <p>
         <a href="{% url 'dashboard' %}">Back to Dashboard</a>
     </p>
-
 </body>
 </html>
