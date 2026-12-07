@@ -206,9 +206,19 @@ Database migrations are included in the repository. Running `python manage.py mi
 
 ## Current Project Status
 
-The core helpdesk application has been implemented, including user authentication and Create, Read, Update and Delete (CRUD) operations for support tickets.
+## Current Project Status
 
-The application is under continued development and testing.
+The core Secure Helpdesk application has been implemented, including user authentication and Create, Read, Update and Delete (CRUD) operations for support tickets.
+
+The application has undergone security testing, and the technical report and video presentation have been completed.
+
+## Project Deliverables
+
+- Secure Helpdesk web application
+- Technical report completed
+- Video presentation completed
+- Security testing documented
+- GitHub repository maintained with project progress
 
 ## GitHub Repository
 
